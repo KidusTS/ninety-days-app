@@ -59,6 +59,9 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
+  assets:
+    - 90_day_personal_development_schedule.json
+
 
   fonts:
     - family: Inter
