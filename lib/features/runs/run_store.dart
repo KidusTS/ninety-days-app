@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../schedule/day_plan.dart';
 import '../schedule/schedule.dart';
 import 'run.dart';
 
@@ -80,4 +81,16 @@ class AppDataNotifier extends Notifier<AppData> {
         runs: [for (final r in state.runs) r.id == run.id ? run : r],
         activeId: state.activeId,
       ));
+
+  /// Sets (or clears, when [s] is null) the status of one task.
+  void setStatus(Run run, int dayIndex, Slot slot, TaskStatus? s) {
+    final key = '$dayIndex:${slot.name}';
+    final map = Map<String, TaskStatus>.from(run.status);
+    if (s == null) {
+      map.remove(key);
+    } else {
+      map[key] = s;
+    }
+    updateRun(run.copyWith(status: map));
+  }
 }

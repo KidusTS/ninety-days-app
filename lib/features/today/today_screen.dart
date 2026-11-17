@@ -128,8 +128,33 @@ class TodayScreen extends ConsumerWidget {
                 plan: plan,
                 status: statusOf(run, dayIndex, t.slot),
                 accent: styleOf(t.kind).color,
+                onToggleDone: () => ref.read(appDataProvider.notifier).setStatus(
+                      run,
+                      dayIndex,
+                      t.slot,
+                      statusOf(run, dayIndex, t.slot) == TaskStatus.done
+                          ? null
+                          : TaskStatus.done,
+                    ),
+                onToggleSkip: () => ref.read(appDataProvider.notifier).setStatus(
+                      run,
+                      dayIndex,
+                      t.slot,
+                      statusOf(run, dayIndex, t.slot) == TaskStatus.skipped
+                          ? null
+                          : TaskStatus.skipped,
+                    ),
               ),
             ),
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(
+              'Tap the circle to complete · long-press a card to skip.\n'
+              'Skipping is fine: never double up the next day.',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: c.textDim, fontSize: 12, height: 1.5),
+            ),
+          ),
         ],
       ),
     );
