@@ -9,6 +9,8 @@ import '../runs/run_providers.dart';
 import '../runs/run_store.dart';
 import '../schedule/day_plan.dart';
 import '../schedule/kind_style.dart';
+import '../reminders/reminder_service.dart';
+import '../reminders/reminders_sheet.dart';
 import '../runs/runs_sheet.dart';
 import 'minimal_card.dart';
 import 'task_card.dart';
@@ -86,6 +88,13 @@ class TodayScreen extends ConsumerWidget {
                     ),
                   ),
                 ),
+              ),
+              _navButton(
+                c,
+                ref.watch(remindersEnabledProvider)
+                    ? Icons.notifications_active_rounded
+                    : Icons.notifications_none_rounded,
+                () => showRemindersSheet(context),
               ),
               _navButton(
                 c,
