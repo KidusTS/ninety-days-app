@@ -11,6 +11,7 @@ import '../schedule/day_plan.dart';
 import '../schedule/kind_style.dart';
 import 'minimal_card.dart';
 import 'task_card.dart';
+import 'task_sheet.dart';
 
 class TodayScreen extends ConsumerWidget {
   const TodayScreen({super.key});
@@ -182,6 +183,12 @@ class TodayScreen extends ConsumerWidget {
                   plan: plan,
                   status: statusOf(run, dayIndex, t.slot),
                   accent: styleOf(t.kind).color,
+                  onTap: () => showTaskSheet(
+                    context,
+                    task: t,
+                    plan: plan,
+                    schedule: schedule,
+                  ),
                   onToggleDone: () => ref
                       .read(appDataProvider.notifier)
                       .setStatus(
