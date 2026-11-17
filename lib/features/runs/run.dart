@@ -38,6 +38,7 @@ class Run {
     startDate: startDate,
     status: status ?? this.status,
     minimal: minimal ?? this.minimal,
+    exercises: exercises ?? this.exercises,
   );
 
   Map<String, dynamic> toJson() => {
@@ -46,6 +47,7 @@ class Run {
     'start': isoDate(startDate),
     'status': {for (final e in status.entries) e.key: e.value.name},
     'minimal': {for (final e in minimal.entries) '${e.key}': e.value.toList()},
+    'exercises': exercises.toList(),
   };
 
   factory Run.fromJson(Map<String, dynamic> j) => Run(
@@ -60,5 +62,6 @@ class Run {
       for (final e in ((j['minimal'] ?? {}) as Map).entries)
         int.parse(e.key as String): Set<int>.from(e.value as List),
     },
+    exercises: Set<String>.from((j['exercises'] ?? const []) as List),
   );
 }
