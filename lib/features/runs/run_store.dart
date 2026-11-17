@@ -1,0 +1,83 @@
+import 'dart:convert';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../schedule/schedule.dart';
+import 'run.dart';
+
+/// Overridden in main() once async resources are loaded.
+final prefsProvider = Provider<SharedPreferences>((_) => throw UnimplementedError());
+final scheduleProvider = Provider<Schedule>((_) => throw UnimplementedError());
+
+class AppData {
+  const AppData({this.runs = const [], this.activeId});
+  final List<Run> runs;
+  final String? activeId;
+
+  Run? get active {
+    for (final r in runs) {
+      if (r.id == activeId) return r;
+    }
+    return runs.isEmpty ? null : runs.first;
+  }
+}
+
+final appDataProvider =
+    NotifierProvider<AppDataNotifier, AppData>(AppDataNotifier.new);
+
+class AppDataNotifier extends Notifier<AppData> {
+  static const _key = 'app_data_v1';
+
+  @override
+  AppData build() {
+    final raw = ref.read(prefsProvider).getString(_key);
+    if (raw == null) return const AppData();
+    try {
+      final j = jsonDecode(raw) as Map<String, dynamic>;
+      return AppData(
+        runs: [for (final r in j['runs'] as List) Run.fromJson(r)],
+        activeId: j['active'] as String?,
+      );
+    } catch (_) {
+      return const AppData();
+    }
+  }
+
+  void _commit(AppData next) {
+    state = next;
+    ref.read(prefsProvider).setString(
+          _key,
+          jsonEncode({
+            'runs': [for (final r in next.runs) r.toJson()],
+            'active': next.activeId,
+          }),
+        );
+  }
+
+  Run addRun(String name, DateTime start) {
+    final run = Run(
+      id: DateTime.now().microsecondsSinceEpoch.toString(),
+      name: name,
+      startDate: start,
+    );
+    _commit(AppData(runs: [...state.runs, run], activeId: run.id));
+    return run;
+  }
+
+  void setActive(String id) =>
+      _commit(AppData(runs: state.runs, activeId: id));
+
+  void deleteRun(String id) {
+    final runs = state.runs.where((r) => r.id != id).toList();
+    _commit(AppData(
+      runs: runs,
+      activeId: state.activeId == id
+          ? (runs.isEmpty ? null : runs.first.id)
+          : state.activeId,
+    ));
+  }
+
+  void updateRun(Run run) => _commit(AppData(
+        runs: [for (final r in state.runs) r.id == run.id ? run : r],
+        activeId: state.activeId,
+      ));
+}
