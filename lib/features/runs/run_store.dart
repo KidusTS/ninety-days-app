@@ -93,4 +93,23 @@ class AppDataNotifier extends Notifier<AppData> {
     }
     updateRun(run.copyWith(status: map));
   }
+
+  /// Switches a day to (or back from) the minimum routine.
+  void setMinimalMode(Run run, int dayIndex, bool on) {
+    final map = Map<int, Set<int>>.from(run.minimal);
+    if (on) {
+      map.putIfAbsent(dayIndex, () => <int>{});
+    } else {
+      map.remove(dayIndex);
+    }
+    updateRun(run.copyWith(minimal: map));
+  }
+
+  void toggleMinimalItem(Run run, int dayIndex, int item) {
+    final map = Map<int, Set<int>>.from(run.minimal);
+    final set = Set<int>.from(map[dayIndex] ?? const <int>{});
+    set.contains(item) ? set.remove(item) : set.add(item);
+    map[dayIndex] = set;
+    updateRun(run.copyWith(minimal: map));
+  }
 }

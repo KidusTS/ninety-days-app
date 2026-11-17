@@ -10,6 +10,7 @@ class Run {
     required this.name,
     required this.startDate,
     this.status = const {},
+    this.minimal = const {},
   });
 
   final String id;
@@ -19,11 +20,20 @@ class Run {
   /// `dayIndex:slot` maps to status. Absent means pending.
   final Map<String, TaskStatus> status;
 
-  Run copyWith({String? name, Map<String, TaskStatus>? status}) => Run(
+  /// Days switched to the minimum routine -> indices of ticked items.
+  final Map<int, Set<int>> minimal;
+
+  Run copyWith({
+    String? name,
+    Map<String, TaskStatus>? status,
+    Map<int, Set<int>>? minimal,
+  }) =>
+      Run(
         id: id,
         name: name ?? this.name,
         startDate: startDate,
         status: status ?? this.status,
+        minimal: minimal ?? this.minimal,
       );
 
   Map<String, dynamic> toJson() => {
@@ -31,6 +41,9 @@ class Run {
         'name': name,
         'start': isoDate(startDate),
         'status': {for (final e in status.entries) e.key: e.value.name},
+        'minimal': {
+          for (final e in minimal.entries) '${e.key}': e.value.toList(),
+        },
       };
 
   factory Run.fromJson(Map<String, dynamic> j) => Run(
@@ -39,8 +52,11 @@ class Run {
         startDate: DateTime.parse(j['start'] as String),
         status: {
           for (final e in ((j['status'] ?? {}) as Map).entries)
-            e.key as String:
-                TaskStatus.values.byName(e.value as String),
+            e.key as String: TaskStatus.values.byName(e.value as String),
+        },
+        minimal: {
+          for (final e in ((j['minimal'] ?? {}) as Map).entries)
+            int.parse(e.key as String): Set<int>.from(e.value as List),
         },
       );
 }

@@ -9,6 +9,7 @@ import '../runs/run_providers.dart';
 import '../runs/run_store.dart';
 import '../schedule/day_plan.dart';
 import '../schedule/kind_style.dart';
+import 'minimal_card.dart';
 import 'task_card.dart';
 
 class TodayScreen extends ConsumerWidget {
@@ -28,6 +29,7 @@ class TodayScreen extends ConsumerWidget {
     final finished = todayIdx >= schedule.totalDays;
     final isToday = dayIndex == todayIdx;
 
+    final minimalOn = run.minimal.containsKey(dayIndex);
     final tracked = plan.trackable;
     final done = tracked
         .where((t) => statusOf(run, dayIndex, t.slot) == TaskStatus.done)
@@ -35,8 +37,9 @@ class TodayScreen extends ConsumerWidget {
 
     void go(int delta) {
       HapticFeedback.selectionClick();
-      ref.read(selectedDayProvider.notifier).set(
-          (dayIndex + delta).clamp(0, schedule.totalDays - 1));
+      ref
+          .read(selectedDayProvider.notifier)
+          .set((dayIndex + delta).clamp(0, schedule.totalDays - 1));
     }
 
     return SafeArea(
@@ -44,22 +47,33 @@ class TodayScreen extends ConsumerWidget {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
         children: [
-          Row(children: [
-            Expanded(
-              child: Text(run.name.toUpperCase(),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  run.name.toUpperCase(),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                      fontSize: 12,
-                      letterSpacing: 1,
-                      fontWeight: FontWeight.w700,
-                      color: c.textDim)),
-            ),
-            _navButton(c, Icons.chevron_left_rounded,
-                dayIndex > 0 ? () => go(-1) : null),
-            _navButton(c, Icons.chevron_right_rounded,
-                dayIndex < schedule.totalDays - 1 ? () => go(1) : null),
-          ]),
+                    fontSize: 12,
+                    letterSpacing: 1,
+                    fontWeight: FontWeight.w700,
+                    color: c.textDim,
+                  ),
+                ),
+              ),
+              _navButton(
+                c,
+                Icons.chevron_left_rounded,
+                dayIndex > 0 ? () => go(-1) : null,
+              ),
+              _navButton(
+                c,
+                Icons.chevron_right_rounded,
+                dayIndex < schedule.totalDays - 1 ? () => go(1) : null,
+              ),
+            ],
+          ),
           const SizedBox(height: 8),
           AnimatedSwitcher(
             duration: Motion.base,
@@ -67,8 +81,10 @@ class TodayScreen extends ConsumerWidget {
             transitionBuilder: (child, anim) => FadeTransition(
               opacity: anim,
               child: SlideTransition(
-                position: Tween(begin: const Offset(0, 0.06), end: Offset.zero)
-                    .animate(anim),
+                position: Tween(
+                  begin: const Offset(0, 0.06),
+                  end: Offset.zero,
+                ).animate(anim),
                 child: child,
               ),
             ),
@@ -76,85 +92,128 @@ class TodayScreen extends ConsumerWidget {
               key: ValueKey(dayIndex),
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Day ${plan.dayNumber}',
-                    style: const TextStyle(
-                        fontSize: 40,
-                        fontWeight: FontWeight.w800,
-                        height: 1.05,
-                        letterSpacing: -1)),
+                Text(
+                  'Day ${plan.dayNumber}',
+                  style: const TextStyle(
+                    fontSize: 40,
+                    fontWeight: FontWeight.w800,
+                    height: 1.05,
+                    letterSpacing: -1,
+                  ),
+                ),
                 const SizedBox(height: 4),
                 Text(
                   '${weekdayName(plan.date)}, ${fmtShort(plan.date)}'
                   '${isToday ? ' · Today' : ''}',
                   style: TextStyle(
-                      fontSize: 16,
-                      color: c.textDim,
-                      fontWeight: FontWeight.w500),
+                    fontSize: 16,
+                    color: c.textDim,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
               ],
             ),
           ),
           const SizedBox(height: 14),
-          Wrap(spacing: 8, runSpacing: 8, children: [
-            _pill(c, 'Month ${plan.phase.month} · ${plan.phase.theme}',
-                c.accent),
-            _pill(c, 'Week ${plan.weekNumber}', c.textDim),
-          ]),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              _pill(
+                c,
+                'Month ${plan.phase.month} · ${plan.phase.theme}',
+                c.accent,
+              ),
+              _pill(c, 'Week ${plan.weekNumber}', c.textDim),
+            ],
+          ),
           if (notStarted)
-            _banner(c, Icons.hourglass_top_rounded,
-                'Your run starts in ${-todayIdx} day${-todayIdx == 1 ? '' : 's'}.'),
+            _banner(
+              c,
+              Icons.hourglass_top_rounded,
+              'Your run starts in ${-todayIdx} day${-todayIdx == 1 ? '' : 's'}.',
+            ),
           if (finished)
-            _banner(c, Icons.flag_rounded,
-                'Run complete. Review it on the Progress tab.'),
+            _banner(
+              c,
+              Icons.flag_rounded,
+              'Run complete. Review it on the Progress tab.',
+            ),
           if (!isToday && !notStarted && !finished)
             Padding(
               padding: const EdgeInsets.only(top: 12),
               child: Pressable(
-                onTap: () =>
-                    ref.read(selectedDayProvider.notifier).set(null),
-                child: Text('Jump to today',
-                    style: TextStyle(
-                        color: c.accent, fontWeight: FontWeight.w600)),
+                onTap: () => ref.read(selectedDayProvider.notifier).set(null),
+                child: Text(
+                  'Jump to today',
+                  style: TextStyle(
+                    color: c.accent,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
               ),
             ),
           const SizedBox(height: 20),
-          _DayProgress(done: done, total: tracked.length),
-          const SizedBox(height: 20),
-          for (final t in plan.tasks)
+          if (schedule.minimumRoutine.isNotEmpty) ...[
+            _MinimalToggle(
+              on: minimalOn,
+              onChanged: (v) => ref
+                  .read(appDataProvider.notifier)
+                  .setMinimalMode(run, dayIndex, v),
+            ),
+            const SizedBox(height: 16),
+          ],
+          if (minimalOn)
+            MinimalCard(
+              items: schedule.minimumRoutine,
+              checked: run.minimal[dayIndex] ?? const {},
+              onToggle: (i) => ref
+                  .read(appDataProvider.notifier)
+                  .toggleMinimalItem(run, dayIndex, i),
+            )
+          else ...[
+            _DayProgress(done: done, total: tracked.length),
+            const SizedBox(height: 20),
+            for (final t in plan.tasks)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: TaskCard(
+                  task: t,
+                  plan: plan,
+                  status: statusOf(run, dayIndex, t.slot),
+                  accent: styleOf(t.kind).color,
+                  onToggleDone: () => ref
+                      .read(appDataProvider.notifier)
+                      .setStatus(
+                        run,
+                        dayIndex,
+                        t.slot,
+                        statusOf(run, dayIndex, t.slot) == TaskStatus.done
+                            ? null
+                            : TaskStatus.done,
+                      ),
+                  onToggleSkip: () => ref
+                      .read(appDataProvider.notifier)
+                      .setStatus(
+                        run,
+                        dayIndex,
+                        t.slot,
+                        statusOf(run, dayIndex, t.slot) == TaskStatus.skipped
+                            ? null
+                            : TaskStatus.skipped,
+                      ),
+                ),
+              ),
             Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: TaskCard(
-                task: t,
-                plan: plan,
-                status: statusOf(run, dayIndex, t.slot),
-                accent: styleOf(t.kind).color,
-                onToggleDone: () => ref.read(appDataProvider.notifier).setStatus(
-                      run,
-                      dayIndex,
-                      t.slot,
-                      statusOf(run, dayIndex, t.slot) == TaskStatus.done
-                          ? null
-                          : TaskStatus.done,
-                    ),
-                onToggleSkip: () => ref.read(appDataProvider.notifier).setStatus(
-                      run,
-                      dayIndex,
-                      t.slot,
-                      statusOf(run, dayIndex, t.slot) == TaskStatus.skipped
-                          ? null
-                          : TaskStatus.skipped,
-                    ),
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(
+                'Tap the circle to complete · long-press a card to skip.\n'
+                'Skipping is fine: never double up the next day.',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: c.textDim, fontSize: 12, height: 1.5),
               ),
             ),
-          Padding(
-            padding: const EdgeInsets.only(top: 6),
-            child: Text(
-              'Tap the circle to complete · long-press a card to skip.\n'
-              'Skipping is fine: never double up the next day.',
-              textAlign: TextAlign.center,
-              style: TextStyle(color: c.textDim, fontSize: 12, height: 1.5),
-            ),
-          ),
+          ],
         ],
       ),
     );
@@ -166,36 +225,38 @@ class TodayScreen extends ConsumerWidget {
         child: SizedBox(
           width: 44,
           height: 44,
-          child: Icon(icon,
-              color: onTap == null ? c.line : c.text, size: 28),
+          child: Icon(icon, color: onTap == null ? c.line : c.text, size: 28),
         ),
       );
 
   Widget _pill(AppColors c, String text, Color color) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.12),
-          borderRadius: BorderRadius.circular(999),
-        ),
-        child: Text(text,
-            style: TextStyle(
-                fontSize: 12, fontWeight: FontWeight.w700, color: color)),
-      );
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+    decoration: BoxDecoration(
+      color: color.withValues(alpha: 0.12),
+      borderRadius: BorderRadius.circular(999),
+    ),
+    child: Text(
+      text,
+      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: color),
+    ),
+  );
 
   Widget _banner(AppColors c, IconData icon, String text) => Container(
-        margin: const EdgeInsets.only(top: 14),
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: c.surface,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: c.line),
-        ),
-        child: Row(children: [
-          Icon(icon, color: c.accent, size: 20),
-          const SizedBox(width: 10),
-          Expanded(child: Text(text, style: const TextStyle(height: 1.3))),
-        ]),
-      );
+    margin: const EdgeInsets.only(top: 14),
+    padding: const EdgeInsets.all(14),
+    decoration: BoxDecoration(
+      color: c.surface,
+      borderRadius: BorderRadius.circular(14),
+      border: Border.all(color: c.line),
+    ),
+    child: Row(
+      children: [
+        Icon(icon, color: c.accent, size: 20),
+        const SizedBox(width: 10),
+        Expanded(child: Text(text, style: const TextStyle(height: 1.3))),
+      ],
+    ),
+  );
 }
 
 class _DayProgress extends StatelessWidget {
@@ -212,12 +273,17 @@ class _DayProgress extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Text("Today's plan",
-                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 18)),
-            Text('$done / $total',
-                style: TextStyle(
-                    color: done == total && total > 0 ? c.success : c.textDim,
-                    fontWeight: FontWeight.w700)),
+            const Text(
+              "Today's plan",
+              style: TextStyle(fontWeight: FontWeight.w700, fontSize: 18),
+            ),
+            Text(
+              '$done / $total',
+              style: TextStyle(
+                color: done == total && total > 0 ? c.success : c.textDim,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
           ],
         ),
         const SizedBox(height: 10),
@@ -236,6 +302,42 @@ class _DayProgress extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _MinimalToggle extends StatelessWidget {
+  const _MinimalToggle({required this.on, required this.onChanged});
+  final bool on;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    return Pressable(
+      haptic: true,
+      onTap: () => onChanged(!on),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        decoration: BoxDecoration(
+          color: c.surface,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: on ? c.accent : c.line),
+        ),
+        child: Row(
+          children: [
+            Icon(Icons.spa_rounded, size: 20, color: on ? c.accent : c.textDim),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                on ? 'Hard day mode is on' : 'Having a hard day?',
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
+            ),
+            Switch(value: on, onChanged: onChanged),
+          ],
+        ),
+      ),
     );
   }
 }
