@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/theme.dart';
 import 'features/home/shell.dart';
+import 'features/runs/create_run_screen.dart';
 import 'features/runs/run_store.dart';
 
 class NinetyApp extends ConsumerWidget {
@@ -30,15 +31,8 @@ class NinetyApp extends ConsumerWidget {
           child: child!,
         );
       },
-      home: hasRun ? const Shell() : const _EmptyHome(),
+      home: hasRun ? const Shell() : const CreateRunScreen(firstRun: true),
     );
   }
 }
 
-/// Replaced by the create-run flow.
-class _EmptyHome extends StatelessWidget {
-  const _EmptyHome();
-  @override
-  Widget build(BuildContext context) =>
-      const Scaffold(body: Center(child: Text('No runs yet')));
-}
