@@ -16,7 +16,7 @@ class Run {
   final String name;
   final DateTime startDate;
 
-  /// "<dayIndex>:<slot>" -> status. Absent means pending.
+  /// `dayIndex:slot` maps to status. Absent means pending.
   final Map<String, TaskStatus> status;
 
   Run copyWith({String? name, Map<String, TaskStatus>? status}) => Run(
