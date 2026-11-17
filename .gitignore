@@ -42,3 +42,4 @@ android/**/GeneratedPluginRegistrant.*
 .vscode/
 .DS_Store
 Thumbs.db
+android/.kotlin/
