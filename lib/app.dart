@@ -5,6 +5,7 @@ import 'core/theme.dart';
 import 'features/home/shell.dart';
 import 'features/runs/create_run_screen.dart';
 import 'features/runs/run_store.dart';
+import 'features/splash/splash_gate.dart';
 
 class NinetyApp extends ConsumerWidget {
   const NinetyApp({super.key});
@@ -29,7 +30,7 @@ class NinetyApp extends ConsumerWidget {
                 ? Brightness.light
                 : Brightness.dark,
           ),
-          child: child!,
+          child: SplashGate(child: child!),
         );
       },
       home: hasRun ? const Shell() : const CreateRunScreen(firstRun: true),
