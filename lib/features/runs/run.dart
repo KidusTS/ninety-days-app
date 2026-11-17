@@ -12,6 +12,7 @@ class Run {
     this.status = const {},
     this.minimal = const {},
     this.exercises = const {},
+    this.weights = const {},
   });
 
   final String id;
@@ -27,11 +28,15 @@ class Run {
   /// Checked-off exercises as `dayIndex:exerciseIndex`.
   final Set<String> exercises;
 
+  /// Body weight in kg by ISO date.
+  final Map<String, double> weights;
+
   Run copyWith({
     String? name,
     Map<String, TaskStatus>? status,
     Map<int, Set<int>>? minimal,
     Set<String>? exercises,
+    Map<String, double>? weights,
   }) => Run(
     id: id,
     name: name ?? this.name,
@@ -39,6 +44,7 @@ class Run {
     status: status ?? this.status,
     minimal: minimal ?? this.minimal,
     exercises: exercises ?? this.exercises,
+    weights: weights ?? this.weights,
   );
 
   Map<String, dynamic> toJson() => {
@@ -48,6 +54,7 @@ class Run {
     'status': {for (final e in status.entries) e.key: e.value.name},
     'minimal': {for (final e in minimal.entries) '${e.key}': e.value.toList()},
     'exercises': exercises.toList(),
+    'weights': weights,
   };
 
   factory Run.fromJson(Map<String, dynamic> j) => Run(
@@ -63,5 +70,9 @@ class Run {
         int.parse(e.key as String): Set<int>.from(e.value as List),
     },
     exercises: Set<String>.from((j['exercises'] ?? const []) as List),
+    weights: {
+      for (final e in ((j['weights'] ?? {}) as Map).entries)
+        e.key as String: (e.value as num).toDouble(),
+    },
   );
 }

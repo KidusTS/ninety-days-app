@@ -5,6 +5,7 @@ import '../../core/theme.dart';
 import '../runs/run_providers.dart';
 import '../runs/run_store.dart';
 import 'stats.dart';
+import 'weight_card.dart';
 
 class ProgressScreen extends ConsumerWidget {
   const ProgressScreen({super.key});
@@ -77,6 +78,8 @@ class ProgressScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 14),
           for (final t in targets) _TargetRow(t: t),
+          const SizedBox(height: 14),
+          WeightCard(run: run),
         ],
       ),
     );

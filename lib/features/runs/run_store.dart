@@ -127,4 +127,15 @@ class AppDataNotifier extends Notifier<AppData> {
     set.contains(key) ? set.remove(key) : set.add(key);
     updateRun(run.copyWith(exercises: set));
   }
+
+  /// Logs (or, with null [kg], removes) a weight for [isoDate].
+  void setWeight(Run run, String isoDate, double? kg) {
+    final map = Map<String, double>.from(run.weights);
+    if (kg == null) {
+      map.remove(isoDate);
+    } else {
+      map[isoDate] = kg;
+    }
+    updateRun(run.copyWith(weights: map));
+  }
 }
