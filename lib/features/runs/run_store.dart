@@ -138,4 +138,16 @@ class AppDataNotifier extends Notifier<AppData> {
     }
     updateRun(run.copyWith(weights: map));
   }
+
+  /// Adjusts the solved-problem count for a day (never below zero).
+  void addProblems(Run run, int dayIndex, int delta) {
+    final map = Map<int, int>.from(run.problems);
+    final next = (map[dayIndex] ?? 0) + delta;
+    if (next <= 0) {
+      map.remove(dayIndex);
+    } else {
+      map[dayIndex] = next;
+    }
+    updateRun(run.copyWith(problems: map));
+  }
 }

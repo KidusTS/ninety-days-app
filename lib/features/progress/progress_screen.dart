@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme.dart';
 import '../runs/run_providers.dart';
 import '../runs/run_store.dart';
+import 'problems_card.dart';
 import 'stats.dart';
 import 'weight_card.dart';
 
@@ -80,6 +81,8 @@ class ProgressScreen extends ConsumerWidget {
           for (final t in targets) _TargetRow(t: t),
           const SizedBox(height: 14),
           WeightCard(run: run),
+          const SizedBox(height: 14),
+          ProblemsCard(run: run, schedule: s),
         ],
       ),
     );
