@@ -110,6 +110,10 @@ class TodayScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 8),
           AnimatedSwitcher(
+            layoutBuilder: (current, previous) => Stack(
+              alignment: Alignment.topLeft,
+              children: [...previous, ?current],
+            ),
             duration: Motion.base,
             switchInCurve: Motion.easeOut,
             transitionBuilder: (child, anim) => FadeTransition(
