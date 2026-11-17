@@ -9,6 +9,7 @@ import '../runs/run_providers.dart';
 import '../runs/run_store.dart';
 import '../schedule/day_plan.dart';
 import '../schedule/kind_style.dart';
+import '../runs/runs_sheet.dart';
 import 'minimal_card.dart';
 import 'task_card.dart';
 import 'task_sheet.dart';
@@ -52,15 +53,37 @@ class TodayScreen extends ConsumerWidget {
           Row(
             children: [
               Expanded(
-                child: Text(
-                  run.name.toUpperCase(),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 12,
-                    letterSpacing: 1,
-                    fontWeight: FontWeight.w700,
-                    color: c.textDim,
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Pressable(
+                    haptic: true,
+                    onTap: () => showRunsSheet(context),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Flexible(
+                            child: Text(
+                              run.name.toUpperCase(),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 12,
+                                letterSpacing: 1,
+                                fontWeight: FontWeight.w700,
+                                color: c.textDim,
+                              ),
+                            ),
+                          ),
+                          Icon(
+                            Icons.unfold_more_rounded,
+                            size: 16,
+                            color: c.textDim,
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               ),
