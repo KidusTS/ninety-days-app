@@ -1,0 +1,481 @@
+{
+  "plan": {
+    "title": "90-Day Personal Development Plan",
+    "start_date": "2026-11-23",
+    "end_date": "2027-02-14",
+    "timezone": "Africa/Addis_Ababa",
+    "work_schedule": {
+      "days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "start": "09:00",
+      "end": "17:00",
+      "notes": "Some overnight deployments and occasional weekend work; use the flexible-day rules."
+    },
+    "principle": "Prioritize consistency and finishing one major project over starting many new things."
+  },
+  "standard_weekday_routine": [
+    {
+      "time": "06:30",
+      "activity": "Wake up, wash up and hydrate"
+    },
+    {
+      "time": "06:45-07:30",
+      "activity": "Workout or morning activity on scheduled days"
+    },
+    {
+      "time": "07:30-08:30",
+      "activity": "Breakfast and preparation"
+    },
+    {
+      "time": "09:00-17:00",
+      "activity": "Work"
+    },
+    {
+      "time": "17:00-18:00",
+      "activity": "Commute, decompress and rest"
+    },
+    {
+      "time": "18:00-19:00",
+      "activity": "Dinner and personal time"
+    },
+    {
+      "time": "19:00-20:30",
+      "activity": "Main learning or project session"
+    },
+    {
+      "time": "20:30-21:00",
+      "activity": "Secondary activity or free time"
+    },
+    {
+      "time": "21:00-21:30",
+      "activity": "Reading, drawing or preparation for tomorrow"
+    },
+    {
+      "time": "22:30",
+      "activity": "Sleep"
+    }
+  ],
+  "weekly_schedule": [
+    {
+      "day": "Monday",
+      "morning": "Workout - Full Body A",
+      "main_session": "Full-stack development",
+      "secondary": "Reading"
+    },
+    {
+      "day": "Tuesday",
+      "morning": "Rest / light mobility",
+      "main_session": "Manual coding / LeetCode",
+      "secondary": "Drawing"
+    },
+    {
+      "day": "Wednesday",
+      "morning": "Workout - Full Body B",
+      "main_session": "Full-stack development",
+      "secondary": "Reading"
+    },
+    {
+      "day": "Thursday",
+      "morning": "Rest / light mobility",
+      "main_session": "Software engineering fundamentals and coding",
+      "secondary": "Drawing"
+    },
+    {
+      "day": "Friday",
+      "morning": "Workout - alternate Full Body A/B",
+      "main_session": "Blender",
+      "secondary": "Social activity or relaxation"
+    },
+    {
+      "day": "Saturday",
+      "morning": "Optional workout if recovered and available",
+      "main_session": "Full-stack project deep work",
+      "secondary": "Social activity"
+    },
+    {
+      "day": "Sunday",
+      "morning": "Rest",
+      "main_session": "Blender or project completion",
+      "secondary": "Weekly review and reading"
+    }
+  ],
+  "weekly_targets": {
+    "full_stack_development_sessions": 3,
+    "manual_coding_sessions": 2,
+    "software_engineering_fundamentals_sessions": 1,
+    "workouts": 3,
+    "blender_sessions": 1,
+    "drawing_sessions": 2,
+    "reading_sessions": 7,
+    "social_activity_target": "Aim for one social activity per week on average; at least 5-6 outings/events over 90 days."
+  },
+  "phases": [
+    {
+      "month": 1,
+      "dates": "2026-11-23 to 2026-12-20",
+      "theme": "Rebuild foundations",
+      "full_stack": [
+        "Choose one main project, preferably the QA Regression Management application.",
+        "Create repository and project structure.",
+        "Design database schema and relationships.",
+        "Implement authentication and authorization.",
+        "Build basic CRUD operations.",
+        "Create frontend layout and navigation.",
+        "Integrate frontend with backend APIs."
+      ],
+      "manual_coding": {
+        "target_problems": "12-15",
+        "topics_by_week": {
+          "week_1": [
+            "Arrays",
+            "Strings",
+            "Loops",
+            "Time and space complexity"
+          ],
+          "week_2": [
+            "HashMaps",
+            "Sets",
+            "Sorting",
+            "Searching"
+          ],
+          "week_3": [
+            "Stacks",
+            "Queues",
+            "Linked lists"
+          ],
+          "week_4": [
+            "Recursion",
+            "Basic problem-solving patterns"
+          ]
+        }
+      },
+      "software_engineering": [
+        "Object-oriented programming",
+        "SOLID principles",
+        "Clean code",
+        "Design patterns",
+        "HTTP and REST APIs",
+        "Relational databases and SQL",
+        "Git and branching",
+        "Unit testing versus integration testing"
+      ],
+      "blender": [
+        "Navigation",
+        "Transforms",
+        "Edit mode",
+        "Modifiers",
+        "Meshes",
+        "Materials",
+        "Lighting"
+      ],
+      "drawing": [
+        "Lines",
+        "Circles",
+        "Cubes",
+        "Proportions",
+        "Basic perspective"
+      ],
+      "fitness": [
+        "Establish three workouts per week",
+        "Build consistent meal and sleep routines"
+      ],
+      "reading": {
+        "book": "Atomic Habits",
+        "author": "James Clear"
+      },
+      "social": [
+        "Attend at least one event or social gathering"
+      ]
+    },
+    {
+      "month": 2,
+      "dates": "2026-12-21 to 2027-01-17",
+      "theme": "Build competence",
+      "full_stack": [
+        "Pagination, sorting and filtering",
+        "Form validation",
+        "Exception handling",
+        "Centralized API error responses",
+        "Authorization",
+        "Search functionality",
+        "Database transactions",
+        "Unit and integration tests",
+        "Logging",
+        "Basic system design",
+        "Caching and Redis fundamentals",
+        "Docker and CI/CD fundamentals"
+      ],
+      "manual_coding": {
+        "target_problems": "15-20",
+        "topics": [
+          "Two pointers",
+          "Sliding window",
+          "Binary search",
+          "Prefix sums",
+          "Tree traversal",
+          "Basic graph traversal"
+        ]
+      },
+      "blender": [
+        "Create a complete room, building or small environment",
+        "Learn textures",
+        "Practice camera positioning",
+        "Render the scene"
+      ],
+      "drawing": [
+        "Perspective",
+        "Objects",
+        "Shadows",
+        "Shading"
+      ],
+      "fitness": [
+        "Maintain three workouts per week",
+        "Track weight and adjust food intake gradually"
+      ],
+      "reading": {
+        "book": "How to Win Friends and Influence People",
+        "author": "Dale Carnegie"
+      },
+      "social": [
+        "Attend at least two events or outings",
+        "Initiate conversations with three new people"
+      ]
+    },
+    {
+      "month": 3,
+      "dates": "2027-01-18 to 2027-02-14",
+      "theme": "Finish and consolidate",
+      "full_stack": [
+        "Fix bugs and polish user flows",
+        "Review performance and security",
+        "Complete unit and integration testing",
+        "Document the application",
+        "Deploy the application",
+        "Create a clear README",
+        "Record a demonstration"
+      ],
+      "manual_coding": {
+        "target_problems": "15-20",
+        "focus": [
+          "Revisit difficult problems",
+          "Solve independently",
+          "Explain approach and complexity",
+          "Implement common data structures"
+        ]
+      },
+      "blender": [
+        "Create a 10-20 second animation",
+        "Practice keyframes",
+        "Animate objects and camera",
+        "Render final animation"
+      ],
+      "drawing": [
+        "Still-life drawings",
+        "Basic environments",
+        "Complete 3-4 finished drawings"
+      ],
+      "fitness": [
+        "Maintain sustainable workouts and nutrition",
+        "Track strength and body-weight progress"
+      ],
+      "reading": {
+        "book": "The Pragmatic Programmer",
+        "authors": [
+          "Andrew Hunt",
+          "David Thomas"
+        ]
+      },
+      "social": [
+        "Attend two more events or gatherings",
+        "Try to build at least one new connection"
+      ]
+    }
+  ],
+  "workout_plan": {
+    "frequency": "3 days per week",
+    "session_duration": "45-60 minutes",
+    "sessions": {
+      "full_body_A": [
+        {
+          "exercise": "Squats",
+          "sets": 3,
+          "reps": "8-12"
+        },
+        {
+          "exercise": "Bench press or push-ups",
+          "sets": 3,
+          "reps": "8-12"
+        },
+        {
+          "exercise": "Lat pulldown",
+          "sets": 3,
+          "reps": 10
+        },
+        {
+          "exercise": "Shoulder press",
+          "sets": 2,
+          "reps": 10
+        },
+        {
+          "exercise": "Plank",
+          "sets": 3,
+          "reps": "Hold"
+        }
+      ],
+      "full_body_B": [
+        {
+          "exercise": "Romanian deadlift",
+          "sets": 3,
+          "reps": "8-10"
+        },
+        {
+          "exercise": "Incline dumbbell press",
+          "sets": 3,
+          "reps": 10
+        },
+        {
+          "exercise": "Seated cable row",
+          "sets": 3,
+          "reps": 10
+        },
+        {
+          "exercise": "Lunges",
+          "sets": 2,
+          "reps": "10 each leg"
+        },
+        {
+          "exercise": "Bicep curls",
+          "sets": 2,
+          "reps": 12
+        },
+        {
+          "exercise": "Triceps extensions",
+          "sets": 2,
+          "reps": 12
+        }
+      ]
+    },
+    "progression": "Alternate A and B across weeks; begin with manageable weights, learn proper form and gradually increase repetitions or resistance.",
+    "recovery": "Allow recovery between sessions; skip optional sessions when tired or after overnight work."
+  },
+  "nutrition_guidelines": {
+    "goal": "Gradual weight gain; 10 kg in 90 days is aggressive and should not be treated as a guaranteed or necessary target.",
+    "suggested_rate": "Approximately 0.25-0.5 kg per week for many people",
+    "habits": [
+      "Eat three substantial meals and two snacks.",
+      "Include protein in each main meal.",
+      "Track body weight once or twice weekly under similar conditions.",
+      "If weight is not increasing after about two weeks, modestly increase daily food intake.",
+      "Aim for 7-9 hours of sleep."
+    ],
+    "food_examples": {
+      "breakfast": [
+        "Eggs",
+        "Bread",
+        "Avocado",
+        "Milk",
+        "Oats",
+        "Banana",
+        "Peanut butter"
+      ],
+      "lunch": [
+        "Injera",
+        "Shiro",
+        "Misir wot",
+        "Other protein-rich dishes"
+      ],
+      "snack": [
+        "Banana",
+        "Peanut butter",
+        "Milk smoothie"
+      ],
+      "dinner": [
+        "Rice or potatoes",
+        "Chicken",
+        "Fish",
+        "Eggs",
+        "Beans"
+      ]
+    }
+  },
+  "creative_practice": {
+    "blender_resources": [
+      {
+        "name": "Blender official website",
+        "url": "https://www.blender.org/"
+      },
+      {
+        "name": "Blender tutorials",
+        "url": "https://www.blender.org/support/tutorials/"
+      },
+      {
+        "name": "Blender Guru",
+        "url": "https://www.youtube.com/@blenderguru"
+      }
+    ],
+    "drawing_frequency": "20-30 minutes twice per week"
+  },
+  "reading_habit": {
+    "daily_target": "15-20 minutes",
+    "books": [
+      {
+        "month": 1,
+        "title": "Atomic Habits",
+        "author": "James Clear"
+      },
+      {
+        "month": 2,
+        "title": "How to Win Friends and Influence People",
+        "author": "Dale Carnegie"
+      },
+      {
+        "month": 3,
+        "title": "The Pragmatic Programmer",
+        "authors": [
+          "Andrew Hunt",
+          "David Thomas"
+        ]
+      }
+    ]
+  },
+  "social_development": {
+    "goal": "Become more comfortable initiating conversations and participating in social settings.",
+    "activities": [
+      "Tech meetups",
+      "Professional networking events",
+      "Art exhibitions",
+      "Photography or creative workshops",
+      "Sports events",
+      "Volunteer activities",
+      "Public talks and conferences"
+    ]
+  },
+  "rules": [
+    "Work on one major software project at a time.",
+    "Do not switch the main technology stack mid-plan without a compelling reason.",
+    "Attempt coding problems independently for at least 30 minutes before looking at hints or solutions.",
+    "Use AI as an explainer and reviewer, not as the default code writer.",
+    "On difficult days, use a minimum routine: 10 minutes of coding or reading, 10 minutes of a creative activity if energy allows, eat properly and prioritize sleep.",
+    "After overnight deployments, prioritize recovery rather than trying to make up every missed session.",
+    "Do not double the next day's workload to compensate for missed sessions.",
+    "Aim for 70-80% consistency rather than perfection."
+  ],
+  "success_targets": [
+    "One completed and deployed full-stack application",
+    "40-55 coding problems solved and understood",
+    "Improved understanding of core software engineering concepts",
+    "Three consistent workouts per week",
+    "Progress in body weight and strength",
+    "One completed Blender animation",
+    "Three to four finished drawings",
+    "Three books completed or substantially read",
+    "Five to six social outings or events",
+    "A sustainable weekly routine"
+  ],
+  "health_note": "At age 23, natural height growth is generally unlikely because growth plates have usually closed. Exercise and posture work can improve posture and how tall a person appears, but should not be expected to increase skeletal height."
+}
