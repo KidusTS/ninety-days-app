@@ -12,6 +12,7 @@ import '../schedule/kind_style.dart';
 import 'minimal_card.dart';
 import 'task_card.dart';
 import 'task_sheet.dart';
+import 'workout_checklist.dart';
 
 class TodayScreen extends ConsumerWidget {
   const TodayScreen({super.key});
@@ -188,6 +189,12 @@ class TodayScreen extends ConsumerWidget {
                     task: t,
                     plan: plan,
                     schedule: schedule,
+                    extra: t.workoutKey == null
+                        ? null
+                        : WorkoutChecklist(
+                            workoutKey: t.workoutKey!,
+                            dayIndex: dayIndex,
+                          ),
                   ),
                   onToggleDone: () => ref
                       .read(appDataProvider.notifier)

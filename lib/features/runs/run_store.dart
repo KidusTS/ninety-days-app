@@ -120,4 +120,11 @@ class AppDataNotifier extends Notifier<AppData> {
     map[dayIndex] = set;
     updateRun(run.copyWith(minimal: map));
   }
+
+  void toggleExercise(Run run, int dayIndex, int exercise) {
+    final key = '$dayIndex:$exercise';
+    final set = Set<String>.from(run.exercises);
+    set.contains(key) ? set.remove(key) : set.add(key);
+    updateRun(run.copyWith(exercises: set));
+  }
 }

@@ -11,6 +11,7 @@ class Run {
     required this.startDate,
     this.status = const {},
     this.minimal = const {},
+    this.exercises = const {},
   });
 
   final String id;
@@ -23,10 +24,14 @@ class Run {
   /// Days switched to the minimum routine -> indices of ticked items.
   final Map<int, Set<int>> minimal;
 
+  /// Checked-off exercises as `dayIndex:exerciseIndex`.
+  final Set<String> exercises;
+
   Run copyWith({
     String? name,
     Map<String, TaskStatus>? status,
     Map<int, Set<int>>? minimal,
+    Set<String>? exercises,
   }) => Run(
     id: id,
     name: name ?? this.name,
