@@ -92,16 +92,21 @@ DayPlan buildDay(Schedule s, DateTime start, int dayIndex) {
   ];
 
   // Daily reading habit, unless the day's template already includes reading.
-  final hasReading = [wp.morning, wp.main, wp.secondary]
-      .any((t) => t.toLowerCase().contains('reading'));
+  final hasReading = [
+    wp.morning,
+    wp.main,
+    wp.secondary,
+  ].any((t) => t.toLowerCase().contains('reading'));
   final phase = s.phaseForDay(dayIndex);
   if (!hasReading) {
-    tasks.add(TaskItem(
-      slot: Slot.reading,
-      title: 'Reading · ${s.readingTarget}',
-      kind: ActivityKind.reading,
-      time: weekday ? _timeFor(s, 'reading') : null,
-    ));
+    tasks.add(
+      TaskItem(
+        slot: Slot.reading,
+        title: 'Reading · ${s.readingTarget}',
+        kind: ActivityKind.reading,
+        time: weekday ? _timeFor(s, 'reading') : null,
+      ),
+    );
   }
   return DayPlan(dayIndex: dayIndex, date: date, phase: phase, tasks: tasks);
 }

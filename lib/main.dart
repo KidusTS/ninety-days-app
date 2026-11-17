@@ -11,11 +11,13 @@ Future<void> main() async {
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   final prefs = await SharedPreferences.getInstance();
   final schedule = await Schedule.load();
-  runApp(ProviderScope(
-    overrides: [
-      prefsProvider.overrideWithValue(prefs),
-      scheduleProvider.overrideWithValue(schedule),
-    ],
-    child: const NinetyApp(),
-  ));
+  runApp(
+    ProviderScope(
+      overrides: [
+        prefsProvider.overrideWithValue(prefs),
+        scheduleProvider.overrideWithValue(schedule),
+      ],
+      child: const NinetyApp(),
+    ),
+  );
 }

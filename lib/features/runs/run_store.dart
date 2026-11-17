@@ -6,7 +6,9 @@ import '../schedule/schedule.dart';
 import 'run.dart';
 
 /// Overridden in main() once async resources are loaded.
-final prefsProvider = Provider<SharedPreferences>((_) => throw UnimplementedError());
+final prefsProvider = Provider<SharedPreferences>(
+  (_) => throw UnimplementedError(),
+);
 final scheduleProvider = Provider<Schedule>((_) => throw UnimplementedError());
 
 class AppData {
@@ -22,8 +24,9 @@ class AppData {
   }
 }
 
-final appDataProvider =
-    NotifierProvider<AppDataNotifier, AppData>(AppDataNotifier.new);
+final appDataProvider = NotifierProvider<AppDataNotifier, AppData>(
+  AppDataNotifier.new,
+);
 
 class AppDataNotifier extends Notifier<AppData> {
   static const _key = 'app_data_v1';
@@ -45,7 +48,9 @@ class AppDataNotifier extends Notifier<AppData> {
 
   void _commit(AppData next) {
     state = next;
-    ref.read(prefsProvider).setString(
+    ref
+        .read(prefsProvider)
+        .setString(
           _key,
           jsonEncode({
             'runs': [for (final r in next.runs) r.toJson()],
@@ -64,23 +69,26 @@ class AppDataNotifier extends Notifier<AppData> {
     return run;
   }
 
-  void setActive(String id) =>
-      _commit(AppData(runs: state.runs, activeId: id));
+  void setActive(String id) => _commit(AppData(runs: state.runs, activeId: id));
 
   void deleteRun(String id) {
     final runs = state.runs.where((r) => r.id != id).toList();
-    _commit(AppData(
-      runs: runs,
-      activeId: state.activeId == id
-          ? (runs.isEmpty ? null : runs.first.id)
-          : state.activeId,
-    ));
+    _commit(
+      AppData(
+        runs: runs,
+        activeId: state.activeId == id
+            ? (runs.isEmpty ? null : runs.first.id)
+            : state.activeId,
+      ),
+    );
   }
 
-  void updateRun(Run run) => _commit(AppData(
-        runs: [for (final r in state.runs) r.id == run.id ? run : r],
-        activeId: state.activeId,
-      ));
+  void updateRun(Run run) => _commit(
+    AppData(
+      runs: [for (final r in state.runs) r.id == run.id ? run : r],
+      activeId: state.activeId,
+    ),
+  );
 
   /// Sets (or clears, when [s] is null) the status of one task.
   void setStatus(Run run, int dayIndex, Slot slot, TaskStatus? s) {

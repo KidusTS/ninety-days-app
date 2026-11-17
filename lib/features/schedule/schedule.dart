@@ -162,12 +162,12 @@ class Schedule {
     minimumRoutine = min.isEmpty
         ? const []
         : min
-            .split(':')
-            .last
-            .split(RegExp(r',\s*|\.\s*'))
-            .map((e) => e.trim())
-            .where((e) => e.isNotEmpty)
-            .toList();
+              .split(':')
+              .last
+              .split(RegExp(r',\s*|\.\s*'))
+              .map((e) => e.trim())
+              .where((e) => e.isNotEmpty)
+              .toList();
   }
 
   static const _skip = {'month', 'dates', 'theme', 'reading'};

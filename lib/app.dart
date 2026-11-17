@@ -25,8 +25,9 @@ class NinetyApp extends ConsumerWidget {
             statusBarColor: Colors.transparent,
             systemNavigationBarColor: context.c.surface,
             statusBarIconBrightness: dark ? Brightness.light : Brightness.dark,
-            systemNavigationBarIconBrightness:
-                dark ? Brightness.light : Brightness.dark,
+            systemNavigationBarIconBrightness: dark
+                ? Brightness.light
+                : Brightness.dark,
           ),
           child: child!,
         );
@@ -35,4 +36,3 @@ class NinetyApp extends ConsumerWidget {
     );
   }
 }
-

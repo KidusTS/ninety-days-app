@@ -29,15 +29,21 @@ class MinimalCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(children: [
-            Icon(Icons.spa_rounded, color: c.accent, size: 20),
-            const SizedBox(width: 8),
-            const Text('Minimum routine',
-                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
-          ]),
+          Row(
+            children: [
+              Icon(Icons.spa_rounded, color: c.accent, size: 20),
+              const SizedBox(width: 8),
+              const Text(
+                'Minimum routine',
+                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
+              ),
+            ],
+          ),
           const SizedBox(height: 4),
-          Text('Showing up counts. Do the small version today.',
-              style: TextStyle(color: c.textDim, fontSize: 13)),
+          Text(
+            'Showing up counts. Do the small version today.',
+            style: TextStyle(color: c.textDim, fontSize: 13),
+          ),
           const SizedBox(height: 8),
           for (var i = 0; i < items.length; i++)
             Pressable(
@@ -47,32 +53,40 @@ class MinimalCard extends StatelessWidget {
               },
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 10),
-                child: Row(children: [
-                  AnimatedContainer(
-                    duration: Motion.fast,
-                    curve: Motion.easeOut,
-                    width: 24,
-                    height: 24,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: checked.contains(i)
-                          ? c.success
-                          : Colors.transparent,
-                      border: Border.all(
+                child: Row(
+                  children: [
+                    AnimatedContainer(
+                      duration: Motion.fast,
+                      curve: Motion.easeOut,
+                      width: 24,
+                      height: 24,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: checked.contains(i)
+                            ? c.success
+                            : Colors.transparent,
+                        border: Border.all(
                           color: checked.contains(i) ? c.success : c.line,
-                          width: 2),
+                          width: 2,
+                        ),
+                      ),
+                      child: checked.contains(i)
+                          ? const Icon(
+                              Icons.check_rounded,
+                              size: 16,
+                              color: Colors.white,
+                            )
+                          : null,
                     ),
-                    child: checked.contains(i)
-                        ? const Icon(Icons.check_rounded,
-                            size: 16, color: Colors.white)
-                        : null,
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(_cap(items[i]),
-                        style: const TextStyle(fontSize: 15, height: 1.3)),
-                  ),
-                ]),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        _cap(items[i]),
+                        style: const TextStyle(fontSize: 15, height: 1.3),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
         ],

@@ -4,8 +4,9 @@ import '../schedule/day_plan.dart';
 import 'run.dart';
 import 'run_store.dart';
 
-final activeRunProvider =
-    Provider<Run?>((ref) => ref.watch(appDataProvider).active);
+final activeRunProvider = Provider<Run?>(
+  (ref) => ref.watch(appDataProvider).active,
+);
 
 /// Which day of the active run is being viewed. Null follows today.
 class SelectedDay extends Notifier<int?> {
@@ -14,8 +15,9 @@ class SelectedDay extends Notifier<int?> {
   void set(int? v) => state = v;
 }
 
-final selectedDayProvider =
-    NotifierProvider<SelectedDay, int?>(SelectedDay.new);
+final selectedDayProvider = NotifierProvider<SelectedDay, int?>(
+  SelectedDay.new,
+);
 
 /// Day index of "today" relative to the run start (negative = not started).
 int todayIndexOf(Run run) =>

@@ -27,36 +27,33 @@ class Run {
     String? name,
     Map<String, TaskStatus>? status,
     Map<int, Set<int>>? minimal,
-  }) =>
-      Run(
-        id: id,
-        name: name ?? this.name,
-        startDate: startDate,
-        status: status ?? this.status,
-        minimal: minimal ?? this.minimal,
-      );
+  }) => Run(
+    id: id,
+    name: name ?? this.name,
+    startDate: startDate,
+    status: status ?? this.status,
+    minimal: minimal ?? this.minimal,
+  );
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'name': name,
-        'start': isoDate(startDate),
-        'status': {for (final e in status.entries) e.key: e.value.name},
-        'minimal': {
-          for (final e in minimal.entries) '${e.key}': e.value.toList(),
-        },
-      };
+    'id': id,
+    'name': name,
+    'start': isoDate(startDate),
+    'status': {for (final e in status.entries) e.key: e.value.name},
+    'minimal': {for (final e in minimal.entries) '${e.key}': e.value.toList()},
+  };
 
   factory Run.fromJson(Map<String, dynamic> j) => Run(
-        id: j['id'] as String,
-        name: j['name'] as String,
-        startDate: DateTime.parse(j['start'] as String),
-        status: {
-          for (final e in ((j['status'] ?? {}) as Map).entries)
-            e.key as String: TaskStatus.values.byName(e.value as String),
-        },
-        minimal: {
-          for (final e in ((j['minimal'] ?? {}) as Map).entries)
-            int.parse(e.key as String): Set<int>.from(e.value as List),
-        },
-      );
+    id: j['id'] as String,
+    name: j['name'] as String,
+    startDate: DateTime.parse(j['start'] as String),
+    status: {
+      for (final e in ((j['status'] ?? {}) as Map).entries)
+        e.key as String: TaskStatus.values.byName(e.value as String),
+    },
+    minimal: {
+      for (final e in ((j['minimal'] ?? {}) as Map).entries)
+        int.parse(e.key as String): Set<int>.from(e.value as List),
+    },
+  );
 }
