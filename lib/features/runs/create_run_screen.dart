@@ -4,13 +4,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/dates.dart';
 import '../../core/pressable.dart';
 import '../../core/theme.dart';
+import '../schedule/schedule.dart';
 import 'run_store.dart';
 
-/// Creates a new run: same fixed schedule, any start date.
-/// When [firstRun] is true this is the onboarding screen.
+/// Creates a new run: pick a name and any start date. [planJson] carries a
+/// generated plan; null means the original bundled plan.
 class CreateRunScreen extends ConsumerStatefulWidget {
-  const CreateRunScreen({super.key, this.firstRun = false});
-  final bool firstRun;
+  const CreateRunScreen({super.key, this.planJson});
+  final String? planJson;
 
   @override
   ConsumerState<CreateRunScreen> createState() => _CreateRunScreenState();
@@ -19,12 +20,15 @@ class CreateRunScreen extends ConsumerStatefulWidget {
 class _CreateRunScreenState extends ConsumerState<CreateRunScreen> {
   late final TextEditingController _name;
   late DateTime _start = dateOnly(DateTime.now());
+  Schedule? _generated;
 
   @override
   void initState() {
     super.initState();
     final n = ref.read(appDataProvider).runs.length + 1;
-    _name = TextEditingController(text: n == 1 ? 'My 90 days' : 'Run $n');
+    final base = widget.planJson == null ? 'My 90 days' : 'My plan';
+    _name = TextEditingController(text: n == 1 ? base : 'Run $n');
+    if (widget.planJson != null) _generated = Schedule.parse(widget.planJson!);
   }
 
   @override
@@ -52,63 +56,33 @@ class _CreateRunScreenState extends ConsumerState<CreateRunScreen> {
 
   void _create() {
     HapticFeedback.mediumImpact();
-    final name = _name.text.trim().isEmpty ? 'My 90 days' : _name.text.trim();
-    ref.read(appDataProvider.notifier).addRun(name, _start);
-    if (!widget.firstRun) Navigator.of(context).pop();
+    final fallback = widget.planJson == null ? 'My 90 days' : 'My plan';
+    final name = _name.text.trim().isEmpty ? fallback : _name.text.trim();
+    ref
+        .read(appDataProvider.notifier)
+        .addRun(name, _start, planJson: widget.planJson);
+    // Back to the root: the app swaps to the main shell once a run exists.
+    Navigator.of(context).popUntil((r) => r.isFirst);
   }
 
   @override
   Widget build(BuildContext context) {
     final c = context.c;
-    final s = ref.watch(scheduleProvider);
+    final Schedule s = _generated ?? ref.watch(presetScheduleProvider);
     final end = addDays(_start, s.totalDays - 1);
-    final first = s.week[_start.weekday - 1];
+    final day = s.week[_start.weekday - 1];
+    final focus = [day.morning, day.main, day.secondary].firstWhere(
+      (t) => !t.toLowerCase().contains('rest'),
+      orElse: () => day.main,
+    );
     final before = _start.isBefore(_today);
 
     return Scaffold(
-      appBar: widget.firstRun ? null : AppBar(title: const Text('New run')),
+      appBar: AppBar(title: const Text('New run')),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
           children: [
-            if (widget.firstRun) ...[
-              const SizedBox(height: 24),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Container(
-                  width: 56,
-                  height: 56,
-                  decoration: BoxDecoration(
-                    color: c.accent,
-                    borderRadius: BorderRadius.circular(18),
-                  ),
-                  alignment: Alignment.center,
-                  child: const Text(
-                    '90',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w800,
-                      fontSize: 22,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 24),
-              Text(
-                s.title,
-                style: const TextStyle(
-                  fontSize: 32,
-                  fontWeight: FontWeight.w800,
-                  height: 1.1,
-                ),
-              ),
-              const SizedBox(height: 12),
-              Text(
-                s.principle,
-                style: TextStyle(color: c.textDim, fontSize: 16, height: 1.4),
-              ),
-              const SizedBox(height: 32),
-            ],
             _label(context, 'Name'),
             TextField(
               controller: _name,
@@ -188,7 +162,7 @@ class _CreateRunScreenState extends ConsumerState<CreateRunScreen> {
                   const SizedBox(height: 6),
                   Text(
                     'Day 1 follows the ${weekdayName(_start)} template: '
-                    '${first.main}.'
+                    '$focus.'
                     '${before ? ' Earlier days will show as missed until you mark them.' : ''}',
                     style: TextStyle(color: c.textDim, height: 1.4),
                   ),
