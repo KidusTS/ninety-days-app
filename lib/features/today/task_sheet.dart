@@ -43,8 +43,8 @@ class TaskSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.c;
-    final style = styleOf(task.kind);
-    final key = Schedule.sectionFor[task.kind];
+    final style = styleOfTask(schedule, task);
+    final key = task.areaId ?? Schedule.sectionFor[task.kind];
     final section = key == null ? null : plan.phase.sections[key];
 
     return DraggableScrollableSheet(

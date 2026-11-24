@@ -12,7 +12,7 @@ class TaskCard extends StatelessWidget {
     required this.task,
     required this.plan,
     required this.status,
-    required this.accent,
+    required this.style,
     required this.onToggleDone,
     required this.onToggleSkip,
     required this.onTap,
@@ -21,7 +21,7 @@ class TaskCard extends StatelessWidget {
   final TaskItem task;
   final DayPlan plan;
   final TaskStatus? status;
-  final Color accent;
+  final KindStyle style;
   final VoidCallback onToggleDone;
   final VoidCallback onToggleSkip;
   final VoidCallback onTap;
@@ -29,7 +29,6 @@ class TaskCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.c;
-    final style = styleOf(task.kind);
     final done = status == TaskStatus.done;
     final skipped = status == TaskStatus.skipped;
 
@@ -54,10 +53,10 @@ class TaskCard extends StatelessWidget {
               width: 46,
               height: 46,
               decoration: BoxDecoration(
-                color: accent.withValues(alpha: 0.14),
+                color: style.color.withValues(alpha: 0.14),
                 borderRadius: BorderRadius.circular(14),
               ),
-              child: Icon(style.icon, color: accent),
+              child: Icon(style.icon, color: style.color),
             ),
             const SizedBox(width: 14),
             Expanded(
