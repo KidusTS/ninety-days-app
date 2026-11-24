@@ -18,6 +18,7 @@ Future<void> main() async {
       overrides: [
         prefsProvider.overrideWithValue(prefs),
         presetScheduleProvider.overrideWithValue(schedule),
+        catalogProvider.overrideWithValue(catalog),
       ],
       child: const NinetyApp(),
     ),
