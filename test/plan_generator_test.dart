@@ -1,6 +1,8 @@
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ninety/features/plan/catalog.dart';
+import 'package:ninety/features/progress/stats.dart';
+import 'package:ninety/features/runs/run.dart';
 import 'package:ninety/features/plan/plan_generator.dart';
 import 'package:ninety/features/schedule/day_plan.dart';
 import 'package:ninety/features/schedule/schedule.dart';
@@ -78,5 +80,28 @@ void main() {
       ).tasks.where((t) => t.areaId == 'programming').length;
     }
     expect(programming, 3);
+  });
+
+  test('weekly targets follow the chosen areas', () {
+    final g = generatePlan(pick({'programming': 3, 'reading': 4}));
+    final s = Schedule.parse(g.json);
+    final start = DateTime(2026, 11, 23); // Monday
+    final base = Run(id: '1', name: 'T', startDate: start);
+    final t0 = weeklyTargets(s, base, 0);
+    expect(t0.map((e) => e.label), ['Programming', 'Reading']);
+    expect(t0.map((e) => e.target), [3, 4]);
+    expect(t0.every((e) => e.done == 0), isTrue);
+
+    // Mark every Programming task of week 1 done.
+    final status = <String, TaskStatus>{};
+    for (var d = 0; d < 7; d++) {
+      for (final task in buildDay(s, start, d).tasks) {
+        if (task.areaId == 'programming') {
+          status['$d:${task.slot.name}'] = TaskStatus.done;
+        }
+      }
+    }
+    final t1 = weeklyTargets(s, base.copyWith(status: status), 0);
+    expect(t1.first.done, 3);
   });
 }

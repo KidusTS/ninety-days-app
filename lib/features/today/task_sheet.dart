@@ -110,7 +110,8 @@ class TaskSheet extends StatelessWidget {
               section.items,
               style.color,
             ),
-          if (task.kind == ActivityKind.rest)
+          if (task.kind == ActivityKind.rest &&
+              schedule.workoutRecovery.isNotEmpty)
             _block(context, 'Recovery', [
               schedule.workoutRecovery,
             ], style.color),

@@ -77,6 +77,7 @@ const _targetKinds = <String, (String, Set<ActivityKind>)>{
 /// Progress against the JSON's weekly targets for the calendar week
 /// (Mon-Sun) that contains [dayIndex].
 List<WeeklyTarget> weeklyTargets(Schedule s, Run run, int dayIndex) {
+  if (s.isGenerated) return _areaTargets(s, run, dayIndex);
   final date = buildDay(s, run.startDate, dayIndex).date;
   final from = dayIndex - (date.weekday - 1);
   final out = <WeeklyTarget>[];
@@ -94,6 +95,33 @@ List<WeeklyTarget> weeklyTargets(Schedule s, Run run, int dayIndex) {
       }
     }
     out.add(WeeklyTarget(spec.$1, done, e.value));
+  }
+  return out;
+}
+
+/// Targets for generated plans: each chosen area's sessions per week, as laid
+/// out in the weekly template, against what is done this calendar week.
+List<WeeklyTarget> _areaTargets(Schedule s, Run run, int dayIndex) {
+  final date = buildDay(s, run.startDate, dayIndex).date;
+  final from = dayIndex - (date.weekday - 1);
+  final out = <WeeklyTarget>[];
+  for (final a in s.areas.values) {
+    var planned = 0;
+    for (final d in s.week) {
+      if (d.morningArea == a.id) planned++;
+      if (d.mainArea == a.id) planned++;
+      if (d.secondaryArea == a.id) planned++;
+    }
+    var done = 0;
+    for (var d = from; d < from + 7; d++) {
+      if (d < 0 || d >= s.totalDays) continue;
+      for (final t in buildDay(s, run.startDate, d).tasks) {
+        if (t.areaId == a.id && statusOf(run, d, t.slot) == TaskStatus.done) {
+          done++;
+        }
+      }
+    }
+    out.add(WeeklyTarget(a.name, done, planned));
   }
   return out;
 }
