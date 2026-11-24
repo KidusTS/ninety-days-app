@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
 
@@ -59,3 +60,6 @@ class Catalog {
     ]);
   }
 }
+
+/// Loaded in main() and overridden.
+final catalogProvider = Provider<Catalog>((_) => throw UnimplementedError());
