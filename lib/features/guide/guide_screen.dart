@@ -13,7 +13,7 @@ class GuideScreen extends ConsumerWidget {
     final s = ref.watch(scheduleProvider);
     final c = context.c;
     final n = s.nutrition;
-    final foods = (n['food_examples'] as Map<String, dynamic>);
+    final foods = ((n?['food_examples'] ?? {}) as Map<String, dynamic>);
 
     return SafeArea(
       bottom: false,
@@ -55,36 +55,37 @@ class GuideScreen extends ConsumerWidget {
               for (final r in s.routine) _Row(left: r.time, right: r.activity),
             ],
           ),
-          _Section(
-            icon: Icons.restaurant_rounded,
-            color: CategoryColors.reading,
-            title: 'Nutrition',
-            children: [
-              _Bullet('Goal: ${n['goal']}'),
-              _Bullet('Suggested rate: ${n['suggested_rate']}'),
-              for (final h in (n['habits'] as List)) _Bullet('$h'),
-              const SizedBox(height: 6),
-              for (final e in foods.entries)
-                _Row(left: _cap(e.key), right: (e.value as List).join(', ')),
-            ],
-          ),
-          _Section(
-            icon: Icons.groups_rounded,
-            color: CategoryColors.social,
-            title: 'Social',
-            children: [
-              _Bullet(s.socialTarget),
-              for (final a
-                  in (s.raw['social_development']['activities'] as List))
-                _Bullet('$a'),
-            ],
-          ),
-          _Section(
-            icon: Icons.favorite_rounded,
-            color: CategoryColors.creative,
-            title: 'Health note',
-            children: [_Bullet(s.healthNote)],
-          ),
+          if (n != null)
+            _Section(
+              icon: Icons.restaurant_rounded,
+              color: CategoryColors.reading,
+              title: 'Nutrition',
+              children: [
+                _Bullet('Goal: ${n['goal']}'),
+                _Bullet('Suggested rate: ${n['suggested_rate']}'),
+                for (final h in (n['habits'] as List)) _Bullet('$h'),
+                const SizedBox(height: 6),
+                for (final e in foods.entries)
+                  _Row(left: _cap(e.key), right: (e.value as List).join(', ')),
+              ],
+            ),
+          if (s.socialTarget != null || s.socialActivities.isNotEmpty)
+            _Section(
+              icon: Icons.groups_rounded,
+              color: CategoryColors.social,
+              title: 'Social',
+              children: [
+                if (s.socialTarget != null) _Bullet(s.socialTarget!),
+                for (final a in s.socialActivities) _Bullet(a),
+              ],
+            ),
+          if (s.healthNote != null)
+            _Section(
+              icon: Icons.favorite_rounded,
+              color: CategoryColors.creative,
+              title: 'Health note',
+              children: [_Bullet(s.healthNote!)],
+            ),
         ],
       ),
     );

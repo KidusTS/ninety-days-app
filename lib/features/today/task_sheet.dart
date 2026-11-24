@@ -96,11 +96,12 @@ class TaskSheet extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           if (extra != null) ...[extra!, const SizedBox(height: 20)],
-          if (task.kind == ActivityKind.reading ||
-              task.kind == ActivityKind.review)
+          if ((task.kind == ActivityKind.reading ||
+                  task.kind == ActivityKind.review) &&
+              plan.phase.book.isNotEmpty)
             _block(context, 'Current book', [
               '${plan.phase.book} — ${plan.phase.bookAuthor}',
-              schedule.readingTarget,
+              if (schedule.readingTarget != null) schedule.readingTarget!,
             ], style.color),
           if (section != null && section.items.isNotEmpty)
             _block(

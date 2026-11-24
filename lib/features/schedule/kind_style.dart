@@ -60,4 +60,9 @@ KindStyle styleOf(ActivityKind k) => switch (k) {
     Icons.fact_check_rounded,
     CategoryColors.reading,
   ),
+  ActivityKind.custom => const KindStyle(
+    'Focus',
+    Icons.star_rounded,
+    CategoryColors.code,
+  ),
 };
