@@ -15,7 +15,7 @@ Future<void> main() async {
     ProviderScope(
       overrides: [
         prefsProvider.overrideWithValue(prefs),
-        scheduleProvider.overrideWithValue(schedule),
+        presetScheduleProvider.overrideWithValue(schedule),
       ],
       child: const NinetyApp(),
     ),
