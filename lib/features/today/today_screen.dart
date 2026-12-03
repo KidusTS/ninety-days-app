@@ -219,7 +219,7 @@ class TodayScreen extends ConsumerWidget {
                   task: t,
                   plan: plan,
                   status: statusOf(run, dayIndex, t.slot),
-                  accent: styleOf(t.kind).color,
+                  style: styleOfTask(schedule, t),
                   onTap: () => showTaskSheet(
                     context,
                     task: t,

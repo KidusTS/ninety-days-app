@@ -1,0 +1,237 @@
+{
+  "version": 1,
+  "categories": {
+    "learning": "Learning",
+    "career": "Career",
+    "creative": "Creative",
+    "fitness": "Fitness",
+    "mind": "Mind",
+    "social": "Social"
+  },
+  "areas": [
+    {
+      "id": "programming",
+      "name": "Programming",
+      "category": "learning",
+      "icon": "code",
+      "slot": "main",
+      "minutes": 90,
+      "default_sessions": 3,
+      "max_sessions": 6,
+      "summary": "Learn or sharpen a language and build things with it.",
+      "phases": [
+        ["Pick one language and one learning resource", "Set up your editor and tools", "Write small programs daily-style: variables, loops, functions", "Solve 10 beginner exercises"],
+        ["Build a small project end to end", "Learn data structures you actually used", "Read other people's code", "Add tests to your project"],
+        ["Finish and polish the project", "Write a README and share it", "Refactor the messiest part", "Plan what to learn next"]
+      ]
+    },
+    {
+      "id": "language",
+      "name": "Language learning",
+      "category": "learning",
+      "icon": "translate",
+      "slot": "main",
+      "minutes": 45,
+      "default_sessions": 4,
+      "max_sessions": 7,
+      "summary": "Build a speaking and reading habit in a new language.",
+      "phases": [
+        ["Learn the alphabet or sounds and 100 core words", "Daily vocabulary review", "Practice greetings and introductions aloud"],
+        ["Learn essential grammar patterns", "Read short texts and listen to slow audio", "Hold a 5 minute simple conversation"],
+        ["Watch or listen without subtitles", "Write short journal entries", "Have a longer conversation with a speaker"]
+      ]
+    },
+    {
+      "id": "exam_study",
+      "name": "Study and exam prep",
+      "category": "learning",
+      "icon": "school",
+      "slot": "main",
+      "minutes": 90,
+      "default_sessions": 4,
+      "max_sessions": 6,
+      "summary": "Cover a syllabus steadily instead of cramming.",
+      "phases": [
+        ["List every topic and rate your confidence", "Study the weakest topics first", "Make short summary notes"],
+        ["Practice with past questions", "Review mistakes and fill gaps", "Teach a topic out loud"],
+        ["Take timed mock tests", "Revise only weak areas", "Rest well before the exam"]
+      ]
+    },
+    {
+      "id": "side_project",
+      "name": "Side project",
+      "category": "career",
+      "icon": "rocket",
+      "slot": "main",
+      "minutes": 90,
+      "default_sessions": 3,
+      "max_sessions": 6,
+      "summary": "Ship one meaningful project instead of starting many.",
+      "phases": [
+        ["Define the problem and the smallest useful version", "Plan the milestones", "Build the foundation"],
+        ["Build the core features", "Get feedback from one real user", "Fix what hurts most"],
+        ["Polish and finish", "Launch or publish it", "Write down what you learned"]
+      ]
+    },
+    {
+      "id": "writing",
+      "name": "Writing",
+      "category": "career",
+      "icon": "edit",
+      "slot": "secondary",
+      "minutes": 30,
+      "default_sessions": 4,
+      "max_sessions": 7,
+      "summary": "Write regularly to think clearly and build a body of work.",
+      "phases": [
+        ["Write a little every session, quantity over quality", "Keep an ideas list", "Finish three short pieces"],
+        ["Edit one piece properly", "Study a writer you admire", "Share a piece with someone"],
+        ["Finish a longer piece", "Publish or submit something", "Review your best work"]
+      ]
+    },
+    {
+      "id": "drawing",
+      "name": "Drawing",
+      "category": "creative",
+      "icon": "brush",
+      "slot": "secondary",
+      "minutes": 30,
+      "default_sessions": 3,
+      "max_sessions": 6,
+      "summary": "Train your eye and hand with short regular sessions.",
+      "phases": [
+        ["Lines, circles and basic shapes", "Simple objects from life", "Basic proportions"],
+        ["Perspective", "Light and shadow", "Shading practice"],
+        ["Still-life drawings", "Finish three polished pieces", "Draw a small scene"]
+      ]
+    },
+    {
+      "id": "music",
+      "name": "Music practice",
+      "category": "creative",
+      "icon": "music",
+      "slot": "main",
+      "minutes": 45,
+      "default_sessions": 4,
+      "max_sessions": 7,
+      "summary": "Practice an instrument or voice with focus.",
+      "phases": [
+        ["Posture, tuning and basics", "Scales or chords slowly", "Learn one easy piece"],
+        ["Build speed with a metronome", "Learn a second piece", "Practice playing along with a track"],
+        ["Polish one piece to performance level", "Record yourself and listen back", "Play for someone"]
+      ]
+    },
+    {
+      "id": "design_3d",
+      "name": "3D and design",
+      "category": "creative",
+      "icon": "cube",
+      "slot": "main",
+      "minutes": 60,
+      "default_sessions": 2,
+      "max_sessions": 5,
+      "summary": "Learn a design or 3D tool through small finished pieces.",
+      "phases": [
+        ["Learn the interface and navigation", "Basic shapes and transforms", "Make a simple object"],
+        ["Materials and lighting", "Build a small scene", "Set up the camera and render"],
+        ["Plan a finished piece", "Make and refine it", "Export and share it"]
+      ]
+    },
+    {
+      "id": "strength",
+      "name": "Strength training",
+      "category": "fitness",
+      "icon": "fitness",
+      "slot": "morning",
+      "minutes": 50,
+      "default_sessions": 3,
+      "max_sessions": 5,
+      "summary": "Get stronger with a simple, consistent routine.",
+      "phases": [
+        ["Learn proper form with light weights", "Establish your weekly sessions", "Build a sleep and meal routine"],
+        ["Add weight or reps gradually", "Track your lifts", "Keep recovery days"],
+        ["Keep a sustainable routine", "Test your progress", "Plan your next cycle"]
+      ]
+    },
+    {
+      "id": "running",
+      "name": "Running and cardio",
+      "category": "fitness",
+      "icon": "run",
+      "slot": "morning",
+      "minutes": 40,
+      "default_sessions": 3,
+      "max_sessions": 5,
+      "summary": "Build endurance with an easy, progressive plan.",
+      "phases": [
+        ["Alternate walking and easy running", "Build up to 20 continuous minutes", "Focus on easy pace"],
+        ["Extend your longest run each week", "Add one slightly faster session", "Stretch after every run"],
+        ["Reach your distance goal", "Run a time trial or local event", "Plan your next goal"]
+      ]
+    },
+    {
+      "id": "mobility",
+      "name": "Mobility and yoga",
+      "category": "fitness",
+      "icon": "yoga",
+      "slot": "morning",
+      "minutes": 20,
+      "default_sessions": 4,
+      "max_sessions": 7,
+      "summary": "Short sessions for flexibility, posture and recovery.",
+      "phases": [
+        ["Learn a 10 minute basic flow", "Gentle hip, back and shoulder mobility", "Pay attention to breathing"],
+        ["Extend sessions to 20 minutes", "Work on your tightest area", "Improve posture habits"],
+        ["Build your own routine", "Hold deeper positions comfortably", "Keep it as a daily habit"]
+      ]
+    },
+    {
+      "id": "reading",
+      "name": "Reading",
+      "category": "mind",
+      "icon": "book",
+      "slot": "secondary",
+      "minutes": 20,
+      "default_sessions": 5,
+      "max_sessions": 7,
+      "summary": "A steady reading habit, one book at a time.",
+      "phases": [
+        ["Choose a book you will finish", "Read 15 to 20 minutes", "Note one idea each session"],
+        ["Keep a steady pace", "Write a short summary of each chapter", "Apply one idea in real life"],
+        ["Finish the book", "Write your key takeaways", "Choose your next book"]
+      ]
+    },
+    {
+      "id": "meditation",
+      "name": "Meditation and journaling",
+      "category": "mind",
+      "icon": "spa",
+      "slot": "morning",
+      "minutes": 15,
+      "default_sessions": 5,
+      "max_sessions": 7,
+      "summary": "Start or end the day with a calm, reflective routine.",
+      "phases": [
+        ["Sit quietly for 5 minutes", "Write three lines in a journal", "Focus on your breathing"],
+        ["Extend to 10 minutes", "Journal about wins and lessons", "Notice stress triggers"],
+        ["Hold a 15 minute session", "Review your journal for patterns", "Set intentions for the next stretch"]
+      ]
+    },
+    {
+      "id": "social",
+      "name": "Social and networking",
+      "category": "social",
+      "icon": "groups",
+      "slot": "secondary",
+      "minutes": 60,
+      "default_sessions": 1,
+      "max_sessions": 3,
+      "summary": "Get comfortable meeting people and keeping friendships.",
+      "phases": [
+        ["Attend one event or gathering", "Reach out to an old friend", "Introduce yourself to one new person"],
+        ["Attend two events or outings", "Start conversations with three new people", "Follow up with someone you met"],
+        ["Attend more events", "Build at least one new connection", "Host or organise something small"]
+      ]
+    }
+  ]
+}

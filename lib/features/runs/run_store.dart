@@ -9,7 +9,19 @@ import 'run.dart';
 final prefsProvider = Provider<SharedPreferences>(
   (_) => throw UnimplementedError(),
 );
-final scheduleProvider = Provider<Schedule>((_) => throw UnimplementedError());
+
+/// The original bundled plan (overridden in main()).
+final presetScheduleProvider = Provider<Schedule>(
+  (_) => throw UnimplementedError(),
+);
+
+/// Schedule of the active run: its own generated plan, else the preset.
+final scheduleProvider = Provider<Schedule>((ref) {
+  final json = ref.watch(appDataProvider.select((d) => d.active?.planJson));
+  return json == null
+      ? ref.watch(presetScheduleProvider)
+      : Schedule.parse(json);
+});
 
 class AppData {
   const AppData({this.runs = const [], this.activeId});
@@ -59,11 +71,12 @@ class AppDataNotifier extends Notifier<AppData> {
         );
   }
 
-  Run addRun(String name, DateTime start) {
+  Run addRun(String name, DateTime start, {String? planJson}) {
     final run = Run(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
       name: name,
       startDate: start,
+      planJson: planJson,
     );
     _commit(AppData(runs: [...state.runs, run], activeId: run.id));
     return run;

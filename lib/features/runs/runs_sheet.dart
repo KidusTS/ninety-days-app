@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/dates.dart';
 import '../../core/pressable.dart';
 import '../../core/theme.dart';
-import 'create_run_screen.dart';
+import '../plan/plan_choice_screen.dart';
 import 'run.dart';
 import 'run_providers.dart';
 import 'run_store.dart';
@@ -69,7 +69,7 @@ class _RunsSheet extends ConsumerWidget {
               onTap: () {
                 Navigator.pop(context);
                 Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => const CreateRunScreen()),
+                  MaterialPageRoute(builder: (_) => const PlanChoiceScreen()),
                 );
               },
               child: Container(

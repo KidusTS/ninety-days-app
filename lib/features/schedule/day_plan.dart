@@ -8,6 +8,7 @@ class TaskItem {
     required this.slot,
     required this.title,
     required this.kind,
+    this.areaId,
     this.time,
     this.workoutKey,
   });
@@ -15,6 +16,9 @@ class TaskItem {
   final Slot slot;
   final String title;
   final ActivityKind kind;
+
+  /// Focus-area id in generated plans; null in the original plan.
+  final String? areaId;
   final String? time;
 
   /// Key into Schedule.workouts when this task is a gym session.
@@ -59,9 +63,12 @@ DayPlan buildDay(Schedule s, DateTime start, int dayIndex) {
   // Calendar-aligned week counter so Fri/Sat alternate predictably.
   final weekIdx = (dayIndex + (start.weekday - 1)) ~/ 7;
 
+  ActivityKind kindOf(String text, String? areaId) =>
+      areaId != null ? ActivityKind.custom : classifyActivity(text);
+
   String? workoutKey(String morning) {
     final m = morning.toLowerCase();
-    if (!m.contains('workout')) return null;
+    if (!m.contains('workout') || s.workouts.isEmpty) return null;
     if (m.contains('full body a') && !m.contains('/')) return 'full_body_A';
     if (m.contains('full body b') && !m.contains('/')) return 'full_body_B';
     final friIsA = weekIdx.isEven;
@@ -73,20 +80,23 @@ DayPlan buildDay(Schedule s, DateTime start, int dayIndex) {
     TaskItem(
       slot: Slot.morning,
       title: wp.morning,
-      kind: classifyActivity(wp.morning),
+      kind: kindOf(wp.morning, wp.morningArea),
+      areaId: wp.morningArea,
       time: weekday ? _timeFor(s, 'morning activity') : null,
-      workoutKey: workoutKey(wp.morning),
+      workoutKey: wp.morningArea == null ? workoutKey(wp.morning) : null,
     ),
     TaskItem(
       slot: Slot.main,
       title: wp.main,
-      kind: classifyActivity(wp.main),
+      kind: kindOf(wp.main, wp.mainArea),
+      areaId: wp.mainArea,
       time: weekday ? _timeFor(s, 'main learning') : null,
     ),
     TaskItem(
       slot: Slot.secondary,
       title: wp.secondary,
-      kind: classifyActivity(wp.secondary),
+      kind: kindOf(wp.secondary, wp.secondaryArea),
+      areaId: wp.secondaryArea,
       time: weekday ? _timeFor(s, 'secondary activity') : null,
     ),
   ];
@@ -98,7 +108,7 @@ DayPlan buildDay(Schedule s, DateTime start, int dayIndex) {
     wp.secondary,
   ].any((t) => t.toLowerCase().contains('reading'));
   final phase = s.phaseForDay(dayIndex);
-  if (!hasReading) {
+  if (!hasReading && s.readingTarget != null) {
     tasks.add(
       TaskItem(
         slot: Slot.reading,

@@ -43,8 +43,8 @@ class TaskSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.c;
-    final style = styleOf(task.kind);
-    final key = Schedule.sectionFor[task.kind];
+    final style = styleOfTask(schedule, task);
+    final key = task.areaId ?? Schedule.sectionFor[task.kind];
     final section = key == null ? null : plan.phase.sections[key];
 
     return DraggableScrollableSheet(
@@ -96,11 +96,12 @@ class TaskSheet extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           if (extra != null) ...[extra!, const SizedBox(height: 20)],
-          if (task.kind == ActivityKind.reading ||
-              task.kind == ActivityKind.review)
+          if ((task.kind == ActivityKind.reading ||
+                  task.kind == ActivityKind.review) &&
+              plan.phase.book.isNotEmpty)
             _block(context, 'Current book', [
               '${plan.phase.book} — ${plan.phase.bookAuthor}',
-              schedule.readingTarget,
+              if (schedule.readingTarget != null) schedule.readingTarget!,
             ], style.color),
           if (section != null && section.items.isNotEmpty)
             _block(
@@ -109,7 +110,8 @@ class TaskSheet extends StatelessWidget {
               section.items,
               style.color,
             ),
-          if (task.kind == ActivityKind.rest)
+          if (task.kind == ActivityKind.rest &&
+              schedule.workoutRecovery.isNotEmpty)
             _block(context, 'Recovery', [
               schedule.workoutRecovery,
             ], style.color),

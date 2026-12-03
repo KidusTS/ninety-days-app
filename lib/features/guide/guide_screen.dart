@@ -13,7 +13,8 @@ class GuideScreen extends ConsumerWidget {
     final s = ref.watch(scheduleProvider);
     final c = context.c;
     final n = s.nutrition;
-    final foods = (n['food_examples'] as Map<String, dynamic>);
+    final foods =
+        ((n?['food_examples'] ?? <String, dynamic>{}) as Map<String, dynamic>);
 
     return SafeArea(
       bottom: false,
@@ -55,36 +56,37 @@ class GuideScreen extends ConsumerWidget {
               for (final r in s.routine) _Row(left: r.time, right: r.activity),
             ],
           ),
-          _Section(
-            icon: Icons.restaurant_rounded,
-            color: CategoryColors.reading,
-            title: 'Nutrition',
-            children: [
-              _Bullet('Goal: ${n['goal']}'),
-              _Bullet('Suggested rate: ${n['suggested_rate']}'),
-              for (final h in (n['habits'] as List)) _Bullet('$h'),
-              const SizedBox(height: 6),
-              for (final e in foods.entries)
-                _Row(left: _cap(e.key), right: (e.value as List).join(', ')),
-            ],
-          ),
-          _Section(
-            icon: Icons.groups_rounded,
-            color: CategoryColors.social,
-            title: 'Social',
-            children: [
-              _Bullet(s.socialTarget),
-              for (final a
-                  in (s.raw['social_development']['activities'] as List))
-                _Bullet('$a'),
-            ],
-          ),
-          _Section(
-            icon: Icons.favorite_rounded,
-            color: CategoryColors.creative,
-            title: 'Health note',
-            children: [_Bullet(s.healthNote)],
-          ),
+          if (n != null)
+            _Section(
+              icon: Icons.restaurant_rounded,
+              color: CategoryColors.reading,
+              title: 'Nutrition',
+              children: [
+                _Bullet('Goal: ${n['goal']}'),
+                _Bullet('Suggested rate: ${n['suggested_rate']}'),
+                for (final h in (n['habits'] as List)) _Bullet('$h'),
+                const SizedBox(height: 6),
+                for (final e in foods.entries)
+                  _Row(left: _cap(e.key), right: (e.value as List).join(', ')),
+              ],
+            ),
+          if (s.socialTarget != null || s.socialActivities.isNotEmpty)
+            _Section(
+              icon: Icons.groups_rounded,
+              color: CategoryColors.social,
+              title: 'Social',
+              children: [
+                if (s.socialTarget != null) _Bullet(s.socialTarget!),
+                for (final a in s.socialActivities) _Bullet(a),
+              ],
+            ),
+          if (s.healthNote != null)
+            _Section(
+              icon: Icons.favorite_rounded,
+              color: CategoryColors.creative,
+              title: 'Health note',
+              children: [_Bullet(s.healthNote!)],
+            ),
         ],
       ),
     );
@@ -111,36 +113,41 @@ class _Section extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.c;
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      decoration: BoxDecoration(
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Material(
         color: c.surface,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: c.line),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: Theme(
-        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-        child: ExpansionTile(
-          initiallyExpanded: initiallyOpen,
-          onExpansionChanged: (_) => HapticFeedback.selectionClick(),
-          tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-          childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
-          expandedCrossAxisAlignment: CrossAxisAlignment.start,
-          leading: Container(
-            width: 36,
-            height: 36,
-            decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.14),
-              borderRadius: BorderRadius.circular(11),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(color: c.line),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Theme(
+          data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+          child: ExpansionTile(
+            initiallyExpanded: initiallyOpen,
+            onExpansionChanged: (_) => HapticFeedback.selectionClick(),
+            tilePadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 4,
             ),
-            child: Icon(icon, color: color, size: 20),
+            childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+            expandedCrossAxisAlignment: CrossAxisAlignment.start,
+            leading: Container(
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(
+                color: color.withValues(alpha: 0.14),
+                borderRadius: BorderRadius.circular(11),
+              ),
+              child: Icon(icon, color: color, size: 20),
+            ),
+            title: Text(
+              title,
+              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
+            ),
+            children: children,
           ),
-          title: Text(
-            title,
-            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
-          ),
-          children: children,
         ),
       ),
     );

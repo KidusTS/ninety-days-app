@@ -79,10 +79,14 @@ class ProgressScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 14),
           for (final t in targets) _TargetRow(t: t),
-          const SizedBox(height: 14),
-          WeightCard(run: run),
-          const SizedBox(height: 14),
-          ProblemsCard(run: run, schedule: s),
+          if (s.trackWeight) ...[
+            const SizedBox(height: 14),
+            WeightCard(run: run),
+          ],
+          if (s.trackProblems) ...[
+            const SizedBox(height: 14),
+            ProblemsCard(run: run, schedule: s),
+          ],
         ],
       ),
     );

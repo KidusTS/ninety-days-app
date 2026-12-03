@@ -14,6 +14,7 @@ class Run {
     this.exercises = const {},
     this.weights = const {},
     this.problems = const {},
+    this.planJson,
   });
 
   final String id;
@@ -35,6 +36,9 @@ class Run {
   /// Coding problems solved, by day index.
   final Map<int, int> problems;
 
+  /// A generated plan as schedule JSON; null means the original preset plan.
+  final String? planJson;
+
   Run copyWith({
     String? name,
     Map<String, TaskStatus>? status,
@@ -51,6 +55,7 @@ class Run {
     exercises: exercises ?? this.exercises,
     weights: weights ?? this.weights,
     problems: problems ?? this.problems,
+    planJson: planJson,
   );
 
   Map<String, dynamic> toJson() => {
@@ -60,6 +65,7 @@ class Run {
     'status': {for (final e in status.entries) e.key: e.value.name},
     'minimal': {for (final e in minimal.entries) '${e.key}': e.value.toList()},
     'exercises': exercises.toList(),
+    if (planJson != null) 'plan': planJson,
     'weights': weights,
     'problems': {for (final e in problems.entries) '${e.key}': e.value},
   };
@@ -77,6 +83,7 @@ class Run {
         int.parse(e.key as String): Set<int>.from(e.value as List),
     },
     exercises: Set<String>.from((j['exercises'] ?? const []) as List),
+    planJson: j['plan'] as String?,
     weights: {
       for (final e in ((j['weights'] ?? {}) as Map).entries)
         e.key as String: (e.value as num).toDouble(),

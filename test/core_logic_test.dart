@@ -86,6 +86,7 @@ void main() {
         exercises: {'0:1'},
         weights: {'2026-11-23': 60.5},
         problems: {4: 2},
+        planJson: '{"plan":1}',
       );
       final back = Run.fromJson(
         jsonDecode(jsonEncode(run.toJson())) as Map<String, dynamic>,
@@ -97,6 +98,7 @@ void main() {
       expect(back.exercises, {'0:1'});
       expect(back.weights['2026-11-23'], 60.5);
       expect(back.problems[4], 2);
+      expect(back.planJson, '{"plan":1}');
     });
 
     test('copyWith keeps untouched fields', () {

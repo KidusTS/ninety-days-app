@@ -65,6 +65,7 @@ flutter:
 
   assets:
     - 90_day_personal_development_schedule.json
+    - assets/catalog/focus_areas.json
 
 
   fonts:
